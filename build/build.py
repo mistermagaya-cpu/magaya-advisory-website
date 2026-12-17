@@ -535,6 +535,9 @@ def build_one(d, theme):
     open(os.path.join(d, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n")
     open(os.path.join(d, ".htaccess"), "w").write("# Magaya Advisory | Apache settings for cPanel\nErrorDocument 404 /404.html\nDirectoryIndex index.html\nOptions -Indexes\n\nAddType application/pdf .pdf\nAddType application/vnd.openxmlformats-officedocument.presentationml.presentation .pptx\n\n<IfModule mod_expires.c>\n  ExpiresActive On\n  ExpiresByType text/css \"access plus 1 month\"\n  ExpiresByType application/javascript \"access plus 1 month\"\n  ExpiresByType image/png \"access plus 6 months\"\n  ExpiresByType image/svg+xml \"access plus 6 months\"\n  ExpiresByType font/woff2 \"access plus 1 year\"\n  ExpiresByType application/pdf \"access plus 1 month\"\n  ExpiresByType application/vnd.openxmlformats-officedocument.presentationml.presentation \"access plus 1 month\"\n</IfModule>\n\n# After SSL is active, uncomment to force HTTPS\n# RewriteEngine On\n# RewriteCond %{HTTPS} off\n# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]\n")
     shutil.copy(os.path.join(OUT, "README.md"), os.path.join(d, "README.md"))
+    # Plan Finder preview (17 December 2026): combined Option C finance pages from v6 plus the Plan Finder.
+    import plan_finder as plan_finder_mod
+    plan_finder_mod.apply(d)
     print("built", d)
 
 
