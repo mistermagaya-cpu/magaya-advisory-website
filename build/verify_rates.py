@@ -1,30 +1,53 @@
-"""Check every string of the final IT rate card appears on /bruce/ and it.html, and nowhere else."""
-import ast, re, html, os, sys, glob
-SRC="/workspace/Magaya Advisory/3 Working/IT Rate Card/gen_final.py"
-OPT="/workspace/Magaya Advisory/2 Website/Code/Option 2"
-tree=ast.parse(open(SRC).read())
-strs=set()
-for n in ast.walk(tree):
-    if isinstance(n,ast.Constant) and isinstance(n.value,str):
-        s=n.value.strip()
-        if len(s)>=3 and not s.startswith(("/workspace","Table","List","Normal","Montserrat","clear","auto","093029","w:","Magaya Advisory | IT Rate Card","Magaya Advisory  |","Logo")) and s not in ("RATE CARD  |  IT SERVICES",) and not s.endswith(".docx") and "ZIMRA" != s and not s.startswith("\n"):
-            strs.add(s)
-strs.add("RATE CARD | IT SERVICES")
-norm=lambda t: re.sub(r"\s+"," ",html.unescape(t)).strip()
-def text(path):
-    t=open(path,encoding="utf8").read()
-    t=re.sub(r"<(script|style)[\s\S]*?</\1>"," ",t); t=re.sub(r"<[^>]+>"," ",t)
-    t=norm(t); return re.sub(r"\s+([,.;:)])",r"\1",t.replace("( ","("))
-def nospace(s): return re.sub(r"\s+","",s)
-targets={"bruce":OPT+"/bruce/index.html","it":OPT+"/it.html"}
-skip_known={"Custom platforms"}  # none
-for k,pth in targets.items():
-    tx=nospace(text(pth)); miss=[s for s in sorted(strs) if nospace(norm(s)) not in tx]
-    print(k,"strings checked",len(strs),"missing",len(miss)); [print("  MISSING:",m) for m in miss]
-# other pages must not carry the card
-sentinels=["Magaya Advisory, IT Arm","Business systems setup packages","$95 per hour","Starter / AI Website"]
-for f in glob.glob(OPT+"/**/*.html",recursive=True)+glob.glob(OPT+"/*.xml")+glob.glob(OPT+"/*.txt"):
-    t=open(f,encoding="utf8",errors="ignore").read()
-    hit=[s for s in sentinels if s in t]
-    if hit: print("CONTAINS CARD:",os.path.relpath(f,OPT),len(hit))
-print("prices.html exists:",os.path.exists(OPT+"/prices.html"), "| 'rates' in sitemap:", "rate" in open(OPT+"/sitemap.xml").read().lower() if os.path.exists(OPT+"/sitemap.xml") else "no sitemap")
+"""Check the IT rate card in rates.py against the six rendered website files and the IT Rate Card PDF.
+
+Run: python3 verify_rates.py   (from _build). Exit code 1 on any mismatch.
+Checks: every rates.py string appears in each target; no stale figures or wording; no dashes in copy;
+the card appears only on it.html and bruce/index.html.
+"""
+import ast, re, html, os, sys, glob, subprocess
+HERE = os.path.dirname(os.path.abspath(__file__))
+CODE = os.path.dirname(HERE)
+PDF = "/workspace/Magaya Advisory/3 Working/IT Rate Card/Magaya Advisory | IT Rate Card.pdf"
+SKIP = {"CTA_HREF"}
+tree = ast.parse(open(os.path.join(HERE, "rates.py"), encoding="utf8").read())
+strs = []
+for n in tree.body:
+    if isinstance(n, ast.Assign) and isinstance(n.targets[0], ast.Name) and n.targets[0].id.isupper() and n.targets[0].id not in SKIP:
+        for s in ast.walk(n.value):
+            if isinstance(s, ast.Constant) and isinstance(s.value, str): strs.append(s.value)
+ns = lambda t: re.sub(r"\s+", "", t)
+STALE = ["15.5%", "Full managed service", "1 month free", "30-60 days", "$25 - $50", "$50 - $120", "$120 - $250+", "Advisory or custom", "Basic Care or Growth", " - $"]
+DASH = re.compile(r"[\u2012\u2013\u2014\u2015]|\s-\s|\d-\d")
+fail = 0
+
+def check(label, text):
+    global fail
+    t = ns(text)
+    miss = [s for s in strs if ns(s) not in t]
+    stale = [s for s in STALE if s in text]
+    dashes = [text[max(0, m.start()-20):m.end()+20] for m in DASH.finditer(text)]
+    ok = not (miss or stale or dashes)
+    fail += 0 if ok else 1
+    print(f"{label}: {len(strs)} strings, missing {len(miss)}, stale {len(stale)}, dashes {len(dashes)} -> {'OK' if ok else 'FAIL'}")
+    for m in miss: print("   MISSING:", m)
+    for m in stale: print("   STALE:", m)
+    for m in dashes: print("   DASH:", repr(m))
+
+pat = re.compile(r'<section class="rates-section".*?</section>', re.S)
+for n in (1, 2, 3):
+    for f in ("it.html", "bruce/index.html"):
+        p = os.path.join(CODE, f"Option {n}", f)
+        seg = pat.findall(open(p, encoding="utf8").read())
+        if len(seg) != 1:
+            print(f"Option {n}/{f}: rates section count {len(seg)} -> FAIL"); fail += 1; continue
+        check(f"Option {n}/{f}", html.unescape(re.sub(r"<[^>]+>", " ", seg[0])))
+pdf = subprocess.run(["pdftotext", "-raw", PDF, "-"], capture_output=True, text=True).stdout
+check("IT Rate Card PDF", pdf.replace("\uf0b7", " "))
+for n in (1, 2, 3):
+    for f in glob.glob(os.path.join(CODE, f"Option {n}", "**", "*.html"), recursive=True):
+        rel = os.path.relpath(f, os.path.join(CODE, f"Option {n}"))
+        if rel in ("it.html", os.path.join("bruce", "index.html")): continue
+        if "Magaya Advisory, IT Arm" in open(f, encoding="utf8", errors="ignore").read():
+            print("CARD ON UNEXPECTED PAGE:", n, rel); fail += 1
+print("RESULT:", "ALL OK" if fail == 0 else f"{fail} FAILURES")
+sys.exit(1 if fail else 0)

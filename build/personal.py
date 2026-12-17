@@ -778,7 +778,7 @@ BAND_GOLD = '<div class="pattern-band gold-pattern" aria-hidden="true"></div>\n'
 
 def page_personal(theme: str, person: Person) -> str:
     from rates import rates_section
-    rates = (rates_section("lp-wrap") + BAND) if person.rates else ""
+    rates = (rates_section("lp-wrap", base="../") + BAND) if person.rates else ""
     return (
         head(theme, person)
         + header(person)
