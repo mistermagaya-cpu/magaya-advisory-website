@@ -7,7 +7,9 @@
  * the page with a thank you state (?assessment=sent) or an error state
  * (?assessment=error). Mirrors the approach in bruce/lead.php and kuda/lead.php:
  * honeypot field, server side checks, mail() with a CSV backup log in a
- * private folder that .htaccess blocks from web access.
+ * private folder. This handler writes private/.htaccess when that deny file
+ * is missing, and refuses to create the CSV until the folder is denied.
+ * The site root .htaccess also forbids private/ URLs.
  *
  * The website never calculates or shows a price or quotation.
  */
@@ -54,6 +56,44 @@ function go(string $page, string $state): void
 {
     header('Location: ' . $page . '?assessment=' . $state . '#pricing-assessment', true, 303);
     exit;
+}
+
+function private_htaccess_rules(): string
+{
+    return <<<'HTACCESS'
+# Magaya Advisory | Deny web access to the lead CSV log
+<IfModule mod_authz_core.c>
+  Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+  Deny from all
+</IfModule>
+HTACCESS;
+}
+
+function private_htaccess_denies(string $rules): bool
+{
+    return strpos($rules, 'Require all denied') !== false
+        || preg_match('/Deny\s+from\s+all/i', $rules) === 1;
+}
+
+function ensure_private_dir(string $dir): bool
+{
+    if (!is_dir($dir) && !@mkdir($dir, 0750, true) && !is_dir($dir)) {
+        return false;
+    }
+
+    $htaccess = $dir . '/.htaccess';
+    $rules = private_htaccess_rules();
+    if (!is_file($htaccess) || !private_htaccess_denies((string) @file_get_contents($htaccess))) {
+        if (@file_put_contents($htaccess, $rules . "\n", LOCK_EX) === false) {
+            return false;
+        }
+        @chmod($htaccess, 0644);
+    }
+
+    $current = @file_get_contents($htaccess);
+    return is_string($current) && private_htaccess_denies($current);
 }
 
 $return = clean_line($_POST['return'] ?? '');
@@ -110,9 +150,10 @@ $when = (new DateTimeImmutable('now', new DateTimeZone('Africa/Harare')))->forma
 $serviceList = implode('; ', $services);
 
 // CSV backup log (same approach as lead.php). Failure to log does not stop the email.
+// Skip the CSV when private/.htaccess cannot be made to deny web access.
 $logged = false;
 $dir = dirname(ASSESSMENT_CSV_PATH);
-if (is_dir($dir) || @mkdir($dir, 0750, true)) {
+if (ensure_private_dir($dir)) {
     $new = !file_exists(ASSESSMENT_CSV_PATH);
     $fh = @fopen(ASSESSMENT_CSV_PATH, 'ab');
     if ($fh !== false && flock($fh, LOCK_EX)) {

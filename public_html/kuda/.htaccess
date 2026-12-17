@@ -2,3 +2,11 @@
 DirectoryIndex index.html
 AddType text/vcard .vcf
 AddType text/x-vcard .vcf
+
+# Forbid private/ in this folder. Needed in addition to the site-root rule
+# because RewriteEngine here does not inherit the parent rewrite rules.
+# lead.php is not under private/, so the follow-up form still posts.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^private(/|$) - [F,L,NC]
+</IfModule>
