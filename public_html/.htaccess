@@ -21,8 +21,8 @@ AddType application/vnd.openxmlformats-officedocument.presentationml.presentatio
 # private/.htaccess was not uploaded. The form handlers also write that deny
 # file before creating a CSV. Form posts go to pricing-assessment.php,
 # bruce/lead.php and kuda/lead.php, which this rule does not match.
-# bruce/.htaccess and kuda/.htaccess repeat the forbid: a rewrite block in
-# those folders would otherwise stop this root rule from applying there.
+# bruce/.htaccess and kuda/.htaccess repeat the forbid and inherit these
+# rules, so uncommenting the HTTPS redirect below also covers /bruce/ and /kuda/.
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteRule (^|/)private(/|$) - [F,L,NC]
