@@ -1,0 +1,158 @@
+/* Magaya Advisory | Motion Direction Pattern led | v1
+   Isolated KEEP motion. Do not fold into styles.css.
+   Content stays visible without JavaScript. Reduced motion shows final states. */
+
+.title-rule{
+  display:block;width:160px;height:4px;margin-top:16px;overflow:visible;
+}
+.why-top .title-rule,.why-intro .title-rule{margin-top:12px}
+
+/* Locked logos stay pixel exact. Animate only around them. */
+.nav-logo,.nav-logo img,
+.footer-logo,.footer-logo img,
+.lp-logo,.lp-logo img,
+.lp-head img[alt="Magaya Advisory"],
+.kuda-head img[alt="Magaya Advisory"]{
+  transform:none!important;filter:none!important;opacity:1!important;
+}
+
+.split-title .split-line{display:block}
+.split-title .split-word{display:inline-block;white-space:pre-wrap}
+
+.pattern-host{position:relative}
+/* Keep the sticky header sticky; clip its pattern with an inner layer only. */
+.site-header.pattern-host{position:sticky;top:0;overflow:visible}
+.header-pattern-clip{
+  position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;
+}
+.hero-panel.pattern-host,
+.why.pattern-host,
+.book-form.pattern-host,
+.pattern-band.pattern-host{overflow:hidden}
+.pattern-parallax{
+  position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;
+}
+.pattern-drift{
+  position:absolute;inset:-50%;
+  background-repeat:repeat;
+  background-image:url("../img/pattern-bold.svg");
+  background-size:96px 96px;
+}
+.pattern-band.gold-pattern .pattern-drift{
+  background-image:url("../img/pattern-gold.svg");
+}
+.site-header .wrap,
+.hero-panel > *:not(.pattern-parallax):not(.header-pattern-clip),
+.why > *:not(.pattern-parallax),
+.book-form > *:not(.pattern-parallax){position:relative;z-index:1}
+
+html.js.pattern-layers-on .theme-2 .site-header,
+html.js.pattern-layers-on .theme-2 .why,
+html.js.pattern-layers-on .theme-2 .pattern-band,
+html.js.pattern-layers-on .hero-panel.pattern,
+html.js.pattern-layers-on .book-form.pattern{
+  background-image:none;
+}
+
+@media (max-width:640px){
+  .pattern-drift{background-size:56px 56px}
+  .theme-2 .pattern-band .pattern-drift{background-size:56px 56px}
+}
+
+/* Initial hidden states only when JS is present and motion is allowed.
+   Without JS, or with prefers-reduced-motion, everything stays in its final state. */
+@media (prefers-reduced-motion:no-preference){
+  html.js .hero-copy .eyebrow:not(.is-revealed),
+  html.js .hero-copy .lead:not(.is-revealed),
+  html.js .hero-copy .btn-row:not(.is-revealed),
+  html.js .hero-panel .eyebrow:not(.is-revealed),
+  html.js .index-list li:not(.is-revealed),
+  html.js .hero-panel .tagline:not(.is-revealed),
+  html.js .section-head .intro:not(.is-revealed),
+  html.js .practice-row:not(.is-revealed),
+  html.js .why .statement:not(.is-revealed),
+  html.js .why .attrib:not(.is-revealed),
+  html.js .pillar:not(.is-revealed),
+  html.js .trust .label:not(.is-revealed),
+  html.js .trust-logos li:not(.is-revealed),
+  html.js .featured:not(.is-revealed),
+  html.js .article:not(.is-revealed),
+  html.js .subscribe:not(.is-revealed),
+  html.js .book-copy .eyebrow:not(.is-revealed),
+  html.js .book-copy .lead:not(.is-revealed),
+  html.js .book-copy .contact-lines:not(.is-revealed),
+  html.js .book-form:not(.is-revealed),
+  html.js .footer-cols:not(.is-revealed),
+  html.js .footer-bottom:not(.is-revealed),
+  html.js .event-item:not(.is-revealed),
+  html.js .events-group-head:not(.is-revealed),
+  html.js .resource-item:not(.is-revealed),
+  html.js .lp-eyebrow:not(.is-revealed),
+  html.js .lp-intro:not(.is-revealed),
+  html.js .lp-actions:not(.is-revealed),
+  html.js .lp-visual:not(.is-revealed),
+  html.js .lp-scroll:not(.is-revealed),
+  html.js .lp-head-row:not(.is-revealed),
+  html.js .lp-offers-grid li:not(.is-revealed),
+  html.js .lp-subscribe form:not(.is-revealed),
+  html.js .lp-contact-copy:not(.is-revealed),
+  html.js .lp-form-wrap:not(.is-revealed),
+  html.js .lp-details:not(.is-revealed),
+  html.js .lp-foot:not(.is-revealed){
+    opacity:0;
+    transform:translateY(28px);
+  }
+  html.js .split-title:not(.is-revealed){opacity:0}
+  html.js .title-rule:not(.is-revealed){opacity:0}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html.js .hero-copy .eyebrow,
+  html.js .hero-copy .lead,
+  html.js .hero-copy .btn-row,
+  html.js .hero-panel .eyebrow,
+  html.js .index-list li,
+  html.js .hero-panel .tagline,
+  html.js .section-head .intro,
+  html.js .practice-row,
+  html.js .why .statement,
+  html.js .why .attrib,
+  html.js .pillar,
+  html.js .trust .label,
+  html.js .trust-logos li,
+  html.js .featured,
+  html.js .article,
+  html.js .subscribe,
+  html.js .book-copy .eyebrow,
+  html.js .book-copy .lead,
+  html.js .book-copy .contact-lines,
+  html.js .book-form,
+  html.js .footer-cols,
+  html.js .footer-bottom,
+  html.js .event-item,
+  html.js .events-group-head,
+  html.js .resource-item,
+  html.js .lp-eyebrow,
+  html.js .lp-intro,
+  html.js .lp-actions,
+  html.js .lp-visual,
+  html.js .lp-scroll,
+  html.js .lp-head-row,
+  html.js .lp-offers-grid li,
+  html.js .lp-subscribe form,
+  html.js .lp-contact-copy,
+  html.js .lp-form-wrap,
+  html.js .lp-details,
+  html.js .lp-foot,
+  html.js .split-title,
+  html.js .title-rule{
+    opacity:1!important;
+    transform:none!important;
+    visibility:visible!important;
+  }
+  .pattern-parallax,.pattern-drift{
+    transform:none!important;
+    animation:none!important;
+    opacity:1!important;
+  }
+}

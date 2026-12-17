@@ -1,0 +1,774 @@
+/* Magaya Advisory | Personal Landing Pages | v1
+   Shared by /kuda/ and /bruce/. Inspired by the typographic layout of
+   Bruce Nigel Magaya's personal site, redrawn in brand colours, Montserrat only.
+   Loaded after styles.css. */
+
+.visually-hidden{
+  position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+}
+
+.lp-page{
+  /* Classic formal: white page, emerald type, gold rules.
+     Header stays white for the Light Background logo. Mint is not used as a page fill. */
+  --lp-page:var(--white);
+  --lp-ink:var(--emerald);
+  --lp-muted:var(--emerald);
+  --lp-line:var(--gold-mid);
+  --lp-tint:var(--white);
+  --lp-band:var(--white);
+  background:var(--lp-page);
+  color:var(--lp-ink);
+}
+
+.lp-wrap{
+  width:calc(100% - 40px);
+  max-width:1240px;
+  margin-inline:auto;
+}
+
+/* ---------- Header ---------- */
+.lp-head{
+  background:var(--white);
+  border-bottom:1px solid var(--lp-line);
+  position:sticky;
+  top:0;
+  z-index:40;
+}
+.lp-head-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  min-height:72px;
+  padding-top:10px;
+  padding-bottom:10px;
+}
+.lp-logo{
+  display:block;
+  flex-shrink:0;
+  line-height:0;
+}
+.lp-logo img{
+  width:168px;
+  height:auto;
+  display:block;
+}
+.lp-head-cta{
+  display:none;
+  align-items:center;
+  gap:16px;
+  padding:10px 14px;
+  border:1px solid var(--lp-line);
+  font-weight:600;
+  font-size:11px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  text-decoration:none;
+  color:var(--emerald);
+  transition:border-color .2s,color .2s;
+}
+.lp-head-cta:hover{border-color:var(--gold-mid);color:var(--emerald)}
+.lp-head-cta .lp-cta-arrow{color:var(--emerald)}
+
+/* ---------- Hero ---------- */
+.lp-hero{
+  padding:28px 0 24px;
+  display:grid;
+  grid-template-columns:1fr;
+  gap:22px;
+}
+.lp-hero-copy{display:contents}
+.lp-hero-copy-top{order:1}
+.lp-hero-visual{order:2}
+.lp-hero-copy-rest{order:3}
+.lp-scroll{order:4}
+.lp-hero-copy-top,
+.lp-hero-copy-rest,
+.lp-hero-visual{min-width:0}
+.lp-eyebrow{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:0 0 18px;
+  font-weight:600;
+  font-size:11px;
+  line-height:18px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--emerald);
+}
+.lp-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--gold);
+  flex-shrink:0;
+  display:inline-block;
+}
+.lp-hero h1{
+  font-weight:700;
+  font-size:clamp(52px,14vw,80px);
+  line-height:.98;
+  letter-spacing:-.03em;
+  color:var(--emerald);
+  margin:0 0 8px;
+}
+.lp-hero h1 .lp-period{color:var(--gold-dark)} /* large text; gold-dark on white is 4.88:1 */
+.lp-legal{
+  font-weight:600;
+  font-size:12px;
+  line-height:18px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--emerald);
+  margin:0 0 18px;
+}
+.lp-intro{
+  font-weight:500;
+  font-size:20px;
+  line-height:1.4;
+  letter-spacing:-.01em;
+  color:var(--emerald);
+  max-width:28em;
+  margin:0 0 14px;
+}
+.lp-desc{
+  font-size:15px;
+  line-height:1.75;
+  color:var(--lp-muted);
+  max-width:34em;
+  margin:0 0 18px;
+}
+.lp-desc a{
+  color:var(--emerald);
+  font-weight:600;
+  text-decoration:none;
+  border-bottom:1px solid var(--gold);
+}
+.lp-desc a:hover{color:var(--emerald)}
+.lp-location{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin:0 0 22px;
+  font-weight:600;
+  font-size:11px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--lp-muted);
+}
+.lp-location svg{flex-shrink:0;color:var(--gold-mid)}
+
+.lp-actions{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.lp-actions .btn{width:100%;padding:16px 22px}
+.lp-soft{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  margin-top:4px;
+  padding:12px 8px;
+  font-weight:600;
+  font-size:12px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  text-decoration:none;
+  color:var(--emerald);
+  border-bottom:1px solid var(--gold);
+  align-self:flex-start;
+}
+.lp-soft:hover{color:var(--emerald)}
+
+.lp-visual{min-width:0}
+.lp-portrait{
+  position:relative;
+  background-color:var(--emerald);
+  background-image:var(--pattern);
+  background-size:var(--pattern-size);
+  background-repeat:repeat;
+  border:1px solid var(--pattern-emerald);
+  overflow:hidden;
+  min-height:320px;
+  aspect-ratio:4/5;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+}
+.lp-portrait picture,.lp-portrait img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center top;
+}
+.lp-portrait.cutout{
+  align-items:flex-end;
+  padding:12px 8px 20px;
+}
+.lp-portrait.cutout picture,
+.lp-portrait.cutout img{
+  object-fit:contain;
+  object-position:center bottom;
+  height:100%;
+  width:auto;
+  max-width:100%;
+}
+@media (max-width:760px){
+  .lp-portrait,
+  .lp-placeholder{min-height:0;aspect-ratio:4/5;max-height:420px}
+}
+.lp-card-meta{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:16px;
+  margin-top:12px;
+  font-weight:600;
+  font-size:10px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--lp-muted);
+}
+.lp-card-meta strong{color:var(--emerald);font-weight:600}
+
+/* Bruce placeholder visual: typographic card, not a photograph */
+.lp-placeholder{
+  background-color:var(--emerald);
+  background-image:var(--pattern);
+  background-size:var(--pattern-size);
+  border:1px solid var(--pattern-emerald);
+  min-height:320px;
+  aspect-ratio:4/5;
+  padding:22px 20px 18px;
+  display:flex;
+  flex-direction:column;
+  color:var(--mint);
+}
+.lp-placeholder-top{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  font-weight:600;
+  font-size:9px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--mint);
+}
+.lp-placeholder-top span:last-child{white-space:nowrap;letter-spacing:.08em}
+.lp-placeholder-mark{
+  margin:auto;
+  text-align:center;
+}
+.lp-placeholder-mark .lp-mono{
+  font-weight:700;
+  font-size:clamp(56px,16vw,84px);
+  line-height:.9;
+  letter-spacing:-.04em;
+  color:var(--mint);
+}
+.lp-placeholder-mark p{
+  margin:14px 0 0;
+  font-weight:600;
+  font-size:11px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--mint);
+}
+.lp-placeholder-base{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  font-weight:500;
+  font-size:9px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--mint);
+  opacity:.8;
+}
+
+/* Bruce portrait slot: keep the BNM monogram until
+   assets/img/bruce-magaya-portrait.webp (and the .jpg fallback) is in place. */
+.lp-portrait-swap{position:relative}
+.lp-portrait-swap > picture,
+.lp-portrait-swap .lp-portrait-photo{
+  display:none;
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:1;
+}
+.lp-visual.has-photo .lp-portrait-swap > picture,
+.lp-visual.has-photo .lp-portrait-swap .lp-portrait-photo{display:block}
+.lp-visual.has-photo .lp-portrait-swap .lp-placeholder{display:none}
+.lp-portrait-swap .lp-placeholder{
+  border:0;
+  min-height:0;
+  aspect-ratio:auto;
+  width:100%;
+  height:100%;
+  flex:1;
+  background-color:transparent;
+  background-image:none;
+}
+.lp-points{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:0;
+  margin:18px 0 8px;
+}
+.lp-points span{
+  width:8px;height:8px;border-radius:50%;background:var(--gold);
+}
+.lp-points i{
+  display:block;
+  width:72px;height:1px;
+  background:var(--gold);
+  opacity:.7;
+}
+
+.lp-scroll{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-top:8px;
+  font-weight:600;
+  font-size:11px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  text-decoration:none;
+  color:var(--lp-muted);
+}
+.lp-scroll svg{color:var(--gold-mid)}
+.lp-scroll:hover{color:var(--emerald)}
+
+/* ---------- Sections ---------- */
+.lp-section{padding:48px 0}
+.lp-head-row{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:12px;
+  margin:0 0 28px;
+}
+.lp-index{
+  font-weight:600;
+  font-size:10px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--emerald);
+  margin:0 0 8px;
+}
+.lp-section h2{
+  font-weight:700;
+  font-size:clamp(36px,9vw,52px);
+  line-height:1.08;
+  letter-spacing:-.03em;
+  color:var(--emerald);
+  margin:0;
+}
+.lp-head-row .lp-aside{
+  font-size:13px;
+  line-height:1.65;
+  color:var(--lp-muted);
+  max-width:22em;
+  margin:0;
+}
+
+/* Offers grid */
+.lp-offers-grid{
+  list-style:none;
+  margin:0;
+  padding:0;
+  border-top:1px solid var(--lp-line);
+  border-bottom:1px solid var(--lp-line);
+  display:grid;
+  grid-template-columns:1fr;
+}
+.lp-offers-grid li{
+  padding:24px 0;
+  border-bottom:1px solid var(--lp-line);
+}
+.lp-offers-grid li:last-child{border-bottom:0}
+.lp-offer-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:0 0 14px;
+  font-weight:600;
+  font-size:11px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--emerald);
+}
+.lp-offers-grid h3{
+  font-weight:600;
+  font-size:18px;
+  line-height:1.4;
+  letter-spacing:-.015em;
+  color:var(--emerald);
+  margin:0 0 10px;
+  max-width:22em;
+}
+.lp-offers-grid p{
+  font-size:14px;
+  line-height:1.75;
+  color:var(--lp-muted);
+  margin:0;
+  max-width:36em;
+}
+.lp-offers-grid p.lp-offer-link{margin-top:12px}
+.lp-offer-link a{
+  font-weight:600;
+  color:var(--emerald);
+  text-decoration:none;
+  border-bottom:1px solid var(--gold);
+}
+.lp-offer-link a:hover{color:var(--emerald)}
+
+/* Subscribe */
+.lp-subscribe{background:var(--lp-tint)}
+.lp-subscribe form{
+  display:flex;
+  flex-direction:column;
+  gap:0;
+  max-width:560px;
+}
+.lp-subscribe input[type="email"]{
+  width:100%;
+  height:52px;
+  padding:0 16px;
+  font:inherit;
+  font-size:15px;
+  background:var(--card-bg);
+  border:1px solid var(--emerald);
+  color:var(--emerald);
+  border-radius:0;
+  -webkit-appearance:none;
+  appearance:none;
+}
+.lp-subscribe input[type="email"]::placeholder{color:var(--body-ink);opacity:.55}
+.lp-subscribe input[type="email"]:focus{border-color:var(--gold);outline:none}
+.lp-subscribe .btn{height:52px;width:100%}
+.lp-sub-alt{font-size:13px;margin:14px 0 0}
+.lp-sub-alt a{
+  font-weight:600;
+  text-decoration:none;
+  color:var(--emerald);
+  border-bottom:1px solid var(--gold);
+}
+
+/* Contact */
+.lp-contact{
+  background:var(--lp-band);
+  border-top:1px solid var(--lp-line);
+  border-bottom:1px solid var(--lp-line);
+}
+.lp-contact-grid{
+  display:flex;
+  flex-direction:column;
+  gap:36px;
+}
+.lp-contact .lp-index,
+.lp-contact .lp-aside{color:var(--emerald)}
+.lp-contact h2{
+  color:var(--gold-dark); /* large heading, gold allowed */
+  margin:10px 0 16px;
+}
+.lp-form-heading{
+  font-weight:700;
+  font-size:clamp(26px,6vw,34px);
+  line-height:1.15;
+  letter-spacing:-.02em;
+  color:var(--emerald);
+  margin:0 0 8px;
+}
+.lp-contact .lp-lead{
+  font-size:15px;
+  line-height:1.7;
+  color:var(--lp-muted);
+  max-width:34em;
+  margin:0 0 22px;
+}
+.lp-contact .lp-actions{max-width:420px}
+
+.lp-details{display:flex;flex-direction:column}
+.lp-details a,
+.lp-details div{
+  display:grid;
+  grid-template-columns:88px 1fr auto;
+  align-items:center;
+  gap:12px;
+  padding:16px 0;
+  border-bottom:1px solid var(--lp-line);
+  text-decoration:none;
+  color:inherit;
+}
+.lp-details a:first-child,
+.lp-details div:first-child{border-top:1px solid var(--lp-line)}
+.lp-details .lbl{
+  font-weight:600;
+  font-size:10px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--emerald);
+}
+.lp-details strong{
+  font-weight:600;
+  font-size:14px;
+  color:var(--emerald);
+  overflow-wrap:anywhere;
+}
+.lp-details .mark{
+  font-size:14px;
+  color:var(--emerald);
+}
+.lp-details a:hover strong,
+.lp-details a:hover .mark{color:var(--emerald)}
+
+/* Form on a light band: override the dark fields from styles.css */
+.lp-form-wrap{margin-top:8px;padding-top:8px}
+.lp-page .lp-alert{
+  padding:16px 18px;
+  margin:0 0 20px;
+  font-size:15px;
+  line-height:1.55;
+  background:var(--card-bg);
+  color:var(--emerald);
+  border-top:4px solid var(--gold-mid);
+}
+.lp-page .field label{color:var(--emerald)}
+.lp-page .field input,
+.lp-page .field select,
+.lp-page .field textarea{
+  background:var(--card-bg);
+  border:1px solid var(--emerald);
+  color:var(--emerald);
+}
+.lp-page .field input::placeholder,
+.lp-page .field textarea::placeholder{
+  color:var(--body-ink);
+  opacity:.55;
+}
+.lp-page .field input:focus,
+.lp-page .field select:focus,
+.lp-page .field textarea:focus{
+  border-color:var(--gold);
+  outline:none;
+}
+.lp-form .btn{width:100%;padding:18px 24px}
+.lp-form-note{
+  font-size:13px;
+  line-height:1.55;
+  margin:4px 0 0;
+  text-align:center;
+  color:var(--lp-muted);
+}
+
+/* Footer */
+.lp-foot{
+  background:var(--lp-page);
+  padding:28px 0 36px;
+  border-bottom:4px solid var(--gold-mid);
+}
+.lp-foot-inner{
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+  font-weight:500;
+  font-size:11px;
+  line-height:17px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--lp-muted);
+}
+.lp-foot p{margin:0}
+.lp-foot ul{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 18px;
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+.lp-foot a{
+  text-decoration:none;
+  color:var(--emerald);
+  border-bottom:1px solid var(--gold);
+}
+
+.lp-btn-arrow{margin-left:6px;opacity:.9}
+
+/* Motion */
+@media (prefers-reduced-motion:no-preference){
+  .lp-actions .btn{transition:background-color .2s,color .2s,border-color .2s,transform .2s}
+  .lp-actions .btn:hover{transform:translateY(-2px)}
+  .lp-portrait,.lp-placeholder{transition:transform .3s}
+}
+
+/* ---------- Wider than a phone ---------- */
+@media (min-width:600px){
+  .lp-actions{
+    flex-direction:row;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:11px;
+  }
+  .lp-actions .btn{width:auto;min-width:148px}
+  .lp-soft{margin-top:0;padding:10px}
+  .lp-subscribe form{flex-direction:row;align-items:stretch}
+  .lp-subscribe input[type="email"]{flex:1;min-width:0;width:auto}
+  .lp-subscribe .btn{width:auto;min-width:160px}
+  .lp-head-cta{display:inline-flex}
+  .lp-head-inner{min-height:88px}
+  .lp-logo img{width:188px}
+}
+
+@media (min-width:761px){
+  .lp-wrap{width:calc(100% - 64px)}
+  .lp-hero{
+    display:grid;
+    grid-template-columns:1.15fr 1fr;
+    grid-template-areas:
+      "copy visual"
+      "scroll scroll";
+    column-gap:40px;
+    row-gap:0;
+    align-items:center;
+    padding:48px 0 20px;
+  }
+  .lp-hero-copy{
+    display:flex;
+    flex-direction:column;
+    grid-area:copy;
+    min-width:0;
+  }
+  .lp-hero-copy-top,
+  .lp-hero-copy-rest,
+  .lp-hero-visual{order:unset}
+  .lp-hero-visual{grid-area:visual;align-self:center}
+  .lp-scroll{grid-area:scroll;margin-top:28px;order:unset}
+  .lp-hero h1{font-size:clamp(64px,7vw,92px)}
+  .lp-intro{font-size:21px}
+  .lp-portrait,.lp-placeholder{min-height:420px}
+  .lp-head-row{
+    flex-direction:row;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:30px;
+  }
+  .lp-head-row .lp-aside{text-align:right;margin:0 0 4px}
+  .lp-offers-grid{grid-template-columns:1fr 1fr}
+  .lp-offers-grid li{
+    padding:28px 28px 28px 0;
+    border-bottom:0;
+  }
+  .lp-offers-grid li:nth-child(2n){
+    border-left:1px solid var(--lp-line);
+    padding-left:28px;
+    padding-right:0;
+  }
+  .lp-offers-grid li:nth-child(-n+2){
+    border-bottom:1px solid var(--lp-line);
+  }
+  .lp-section{padding:64px 0}
+  .lp-contact-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:48px;
+    align-items:start;
+  }
+  .lp-form-wrap{
+    grid-column:1 / -1;
+    margin-top:12px;
+    padding-top:28px;
+    border-top:1px solid var(--lp-line);
+  }
+  .lp-form{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px 20px;
+  }
+  .lp-form .field.hp,
+  .lp-form .lp-form-actions{grid-column:1 / -1}
+  .lp-form-actions{display:flex;flex-direction:column;align-items:stretch;gap:10px}
+  .lp-form .btn{width:auto;max-width:280px}
+  .lp-form-note{text-align:left}
+  .lp-foot-inner{
+    flex-direction:row;
+    justify-content:space-between;
+    align-items:center;
+  }
+}
+
+@media (min-width:1001px){
+  .lp-wrap{width:calc(100% - 112px)}
+  .lp-hero{column-gap:60px;padding-top:56px;padding-bottom:28px}
+  .lp-logo img{width:200px}
+  .lp-head-inner{min-height:100px}
+  .lp-contact-grid{gap:80px;align-items:center}
+  .lp-section h2{font-size:clamp(42px,4.2vw,56px)}
+  .lp-contact h2{font-size:clamp(44px,4.6vw,64px)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .lp-actions .btn:hover{transform:none}
+}
+
+/* Preview notice for pages under review. Mint on emerald, gold rule. */
+.preview-banner{
+  margin:0;
+  padding:8px 20px;
+  min-height:36px;
+  box-sizing:border-box;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:var(--emerald);
+  color:var(--mint);
+  font-family:var(--font);
+  font-size:13px;
+  font-weight:500;
+  letter-spacing:.04em;
+  line-height:1.3;
+  text-align:center;
+  border-bottom:1px solid var(--gold);
+  position:sticky;
+  top:0;
+  z-index:60;
+}
+.is-preview .site-header,
+.is-preview .lp-head{top:36px}
+
+
+/* ---------- Name lockup and portrait alignment, 2 Dec 2026 (local, not published) ---------- */
+/* Long legal name as the H1 (Kuda name option 2): keep two lines on desktop. */
+.lp-hero h1.lp-h1-long{font-size:clamp(40px,10.5vw,60px)}
+@media (min-width:761px){
+  .lp-hero h1.lp-h1-long{font-size:clamp(46px,5.1vw,70px)}
+}
+
+/* Bruce only. CSS only crop of the current navy studio file, feathered into the card pattern so the
+   figure sits low with the diamond pattern around him, the way Kuda's cutout sits. Illustration for
+   review. It is NOT the Rowan recomposed image and ships only when MA_BRUCE_PORTRAIT=crop is chosen. */
+body.lp-bruce .lp-portrait.lp-portrait-crop{align-items:flex-end;justify-content:center}
+body.lp-bruce .lp-portrait.lp-portrait-crop picture{width:100%;height:100%}
+body.lp-bruce .lp-portrait.lp-portrait-crop img{
+  width:100%;height:100%;
+  object-fit:cover;object-position:center bottom;
+  transform:scale(.9);transform-origin:50% 100%;
+  -webkit-mask-image:radial-gradient(ellipse 58% 70% at 50% 62%,#000 52%,rgba(0,0,0,.0) 84%);
+  mask-image:radial-gradient(ellipse 58% 70% at 50% 62%,#000 52%,rgba(0,0,0,.0) 84%);
+}
+
+/* Same hero structure on both pages (2 Dec 2026): on wider screens the name block starts at the same
+   height on /kuda/ and /bruce/, instead of being centred against copy of different length. */
+@media (min-width:761px){
+  .lp-hero{align-items:start}
+  .lp-hero-copy{align-self:start;padding-top:clamp(12px,2.4vw,36px)}
+  .lp-hero-visual{align-self:start}
+}

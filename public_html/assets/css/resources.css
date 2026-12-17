@@ -1,0 +1,111 @@
+/* Magaya Advisory | Resources | v1
+   Loaded only on resources/index.html. */
+
+.resources-page .section-head{margin-bottom:0}
+#downloads,#resources-title{scroll-margin-top:120px}
+
+.resources-items{display:flex;flex-direction:column;gap:0;padding-top:56px}
+.resources-empty{
+  margin:56px 0 0;padding:40px 32px;
+  background:var(--tint);
+  border-top:4px solid var(--gold-mid);
+  color:var(--body-ink);
+  font-size:16px;line-height:1.6;
+}
+.resources-empty[hidden]{display:none}
+
+.resource-item{
+  display:grid;
+  grid-template-columns:minmax(280px,420px) 1fr;
+  gap:40px 56px;
+  align-items:start;
+  padding:48px 0;
+  border-bottom:1px solid var(--line);
+}
+.resource-item:first-child{padding-top:8px}
+.resource-item:last-child{border-bottom:0;padding-bottom:0}
+
+.resource-media{
+  margin:0;overflow:hidden;background:var(--deep);
+  aspect-ratio:16/9;border-bottom:4px solid var(--gold-mid);
+}
+.resource-media img{width:100%;height:100%;object-fit:cover;display:block}
+.resource-media.pattern{
+  display:flex;align-items:center;justify-content:center;
+  background-color:var(--deep);
+  background-image:var(--pattern);
+  background-size:var(--pattern-size);
+}
+
+.resource-type{
+  font-weight:600;font-size:12px;line-height:18px;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--emerald);
+  margin:0 0 8px;
+}
+.resource-title{
+  font-weight:700;font-size:clamp(22px,1vw + 16px,30px);
+  line-height:1.25;letter-spacing:-.02em;color:var(--emerald);margin:0;
+}
+.resource-date{
+  font-weight:600;font-size:13px;line-height:1.45;color:var(--body-ink);
+  margin:12px 0 0;
+}
+.resource-host{font-weight:600;font-size:16px;line-height:1.5;color:var(--emerald);margin:12px 0 0}
+.resource-series{
+  font-weight:600;font-size:12px;line-height:18px;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--emerald);
+  margin:4px 0 0;
+}
+.resource-venue,.resource-member,.resource-summary{
+  margin:8px 0 0;font-size:16px;line-height:1.6;color:var(--body-ink);
+}
+.resource-member{font-weight:600;color:var(--emerald)}
+
+.resource-downloads{
+  display:flex;flex-wrap:wrap;gap:16px;
+  margin-top:24px;
+}
+.resource-downloads .btn{gap:10px}
+.resource-size{
+  font-weight:600;letter-spacing:.06em;opacity:.8;
+}
+
+@media (max-width:960px){
+  .resources-items{padding-top:40px}
+  .resource-item{
+    grid-template-columns:1fr;
+    gap:20px;
+    padding:36px 0;
+  }
+  .resource-item:first-child{padding-top:8px}
+}
+
+@media (max-width:640px){
+  .resources-empty{padding:28px 20px}
+  .resource-downloads .btn{flex:1 1 100%}
+}
+
+/* Preview notice for pages under review. Mint on emerald, gold rule. */
+.preview-banner{
+  margin:0;
+  padding:8px 20px;
+  min-height:36px;
+  box-sizing:border-box;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:var(--emerald);
+  color:var(--mint);
+  font-family:var(--font);
+  font-size:13px;
+  font-weight:500;
+  letter-spacing:.04em;
+  line-height:1.3;
+  text-align:center;
+  border-bottom:1px solid var(--gold);
+  position:sticky;
+  top:0;
+  z-index:60;
+}
+.is-preview .site-header,
+.is-preview .lp-head{top:36px}

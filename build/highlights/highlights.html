@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kuda speaking highlights</title>
+<style>
+@font-face{
+  font-family:"Montserrat";
+  font-style:normal;
+  font-weight:400 700;
+  src:url("file:///workspace/Magaya%20Advisory/2%20Website/Code/_build/static/assets/fonts/montserrat-latin.woff2") format("woff2");
+}
+html,body{margin:0;padding:0;background:#062E27;}
+:root{
+  --emerald:#093029; --deep:#062E27; --pattern:#10352E;
+  --mint:#D0EFEA; --gold:#BCA757; --gold-mid:#9F8A44; --gold-dark:#846F31;
+  --font:"Montserrat",sans-serif;
+  --pat:url("file:///workspace/Magaya%20Advisory/2%20Website/Code/_build/static/assets/img/pattern-bold.svg");
+}
+.art{
+  position:relative;overflow:hidden;box-sizing:border-box;
+  font-family:var(--font);color:var(--mint);
+  background-color:var(--emerald);
+  background-image:var(--pat);
+  background-repeat:repeat;
+  background-size:96px 96px;
+}
+.art *{box-sizing:border-box;}
+.goldbar{position:absolute;left:0;right:0;bottom:0;height:8px;background:var(--gold-mid);}
+.logo{display:block;height:auto;}
+.eyebrow{
+  font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin:0;
+}
+.rule{width:120px;height:4px;background:var(--gold);border:0;margin:0;}
+.name{font-weight:700;letter-spacing:-.02em;color:var(--mint);margin:0;}
+.firm{font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0;}
+.title{font-weight:700;letter-spacing:-.02em;color:var(--mint);margin:0;}
+.subtitle{font-weight:700;letter-spacing:-.015em;color:var(--mint);margin:0;}
+.series{font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0;}
+.host,.meta{font-weight:500;color:var(--mint);margin:0;}
+.host{font-weight:600;}
+
+/* ---------- Option A: 1080 x 1350 stacked portrait post ---------- */
+#opt-a{width:1080px;height:1350px;padding:52px 72px 80px;display:flex;flex-direction:column;align-items:center;text-align:center;}
+#opt-a .logo{width:280px;margin:0 0 28px;}
+#opt-a .eyebrow{font-size:20px;line-height:1;margin-bottom:28px;}
+#opt-a .ring{
+  width:500px;height:500px;border-radius:50%;
+  border:3px solid var(--gold);overflow:hidden;flex:none;margin:0 0 24px;
+  background:var(--deep);
+}
+#opt-a .ring img{width:100%;height:100%;object-fit:cover;display:block;}
+#opt-a .name{font-size:44px;line-height:1.1;margin:0 0 8px;}
+#opt-a .firm{font-size:14px;line-height:1.3;margin:0 0 20px;}
+#opt-a .rule{margin:0 auto 22px;}
+#opt-a .title{font-size:30px;line-height:1.2;max-width:900px;margin:0 0 10px;}
+#opt-a .subtitle{font-size:22px;line-height:1.3;max-width:900px;font-weight:600;margin:0 0 22px;}
+#opt-a .series{font-size:14px;line-height:1.3;margin:0 0 8px;}
+#opt-a .host{font-size:18px;line-height:1.35;margin:0 0 16px;}
+#opt-a .meta{font-size:17px;line-height:1.45;}
+#opt-a .lower{margin-top:auto;padding-top:12px;}
+
+/* ---------- Option B: 1080 x 1080 split, cutout on emerald ---------- */
+#opt-b{width:1080px;height:1080px;}
+#opt-b .copy{
+  position:absolute;left:0;top:0;bottom:0;width:560px;
+  padding:56px 40px 72px 56px;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+#opt-b .copy-top{display:flex;flex-direction:column;align-items:flex-start;}
+#opt-b .logo{width:240px;margin:0 0 36px;}
+#opt-b .eyebrow{font-size:16px;line-height:1;margin-bottom:22px;}
+#opt-b .title{font-size:30px;line-height:1.18;margin:0 0 12px;}
+#opt-b .subtitle{font-size:20px;line-height:1.28;font-weight:600;margin:0 0 22px;}
+#opt-b .rule{margin:0 0 22px;}
+#opt-b .name{font-size:32px;line-height:1.15;margin:0 0 6px;}
+#opt-b .firm{font-size:13px;line-height:1.3;margin:0 0 20px;}
+#opt-b .series{font-size:13px;line-height:1.3;margin:0 0 8px;}
+#opt-b .host{font-size:17px;line-height:1.35;margin:0 0 14px;}
+#opt-b .meta{font-size:16px;line-height:1.45;}
+#opt-b .cut{
+  position:absolute;right:0;top:0;bottom:0;width:560px;
+  overflow:hidden;
+}
+#opt-b .cut img{
+  position:absolute;bottom:0;left:50%;
+  transform:translateX(-46%);
+  height:104%;width:auto;display:block;
+}
+#opt-b .split{
+  position:absolute;top:56px;bottom:56px;left:548px;width:3px;background:var(--gold);
+}
+
+/* ---------- Option C: 1920 x 1080 wide card ---------- */
+#opt-c{width:1920px;height:1080px;}
+#opt-c .copy{
+  position:absolute;left:0;top:0;bottom:0;width:1080px;
+  padding:72px 48px 80px 80px;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+#opt-c .logo{width:280px;margin:0 0 36px;}
+#opt-c .eyebrow{font-size:20px;line-height:1;margin-bottom:24px;}
+#opt-c .title{font-size:42px;line-height:1.16;max-width:980px;margin:0 0 14px;}
+#opt-c .subtitle{font-size:26px;line-height:1.28;font-weight:600;max-width:980px;margin:0 0 24px;}
+#opt-c .rule{margin:0 0 24px;}
+#opt-c .name{font-size:40px;line-height:1.12;margin:0 0 6px;}
+#opt-c .firm{font-size:14px;line-height:1.3;margin:0 0 22px;}
+#opt-c .series{font-size:15px;line-height:1.3;margin:0 0 8px;}
+#opt-c .host{font-size:20px;line-height:1.35;margin:0 0 16px;}
+#opt-c .meta{font-size:20px;line-height:1.45;}
+#opt-c .cut{
+  position:absolute;right:0;top:0;bottom:0;width:900px;overflow:hidden;
+}
+#opt-c .cut img{
+  position:absolute;bottom:0;left:50%;
+  transform:translateX(-50%);
+  height:114%;width:auto;display:block;
+}
+
+/* ---------- Events card, same layout as C at 1600 x 900 ---------- */
+#opt-card{width:1600px;height:900px;}
+#opt-card .copy{
+  position:absolute;left:0;top:0;bottom:0;width:900px;
+  padding:60px 40px 68px 68px;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+#opt-card .logo{width:236px;margin:0 0 28px;}
+#opt-card .eyebrow{font-size:16px;line-height:1;margin-bottom:20px;}
+#opt-card .title{font-size:34px;line-height:1.16;max-width:820px;margin:0 0 10px;}
+#opt-card .subtitle{font-size:22px;line-height:1.28;font-weight:600;max-width:820px;margin:0 0 20px;}
+#opt-card .rule{margin:0 0 20px;}
+#opt-card .name{font-size:32px;line-height:1.12;margin:0 0 6px;}
+#opt-card .firm{font-size:13px;line-height:1.3;margin:0 0 18px;}
+#opt-card .series{font-size:13px;line-height:1.3;margin:0 0 8px;}
+#opt-card .host{font-size:17px;line-height:1.35;margin:0 0 12px;}
+#opt-card .meta{font-size:17px;line-height:1.45;}
+#opt-card .cut{
+  position:absolute;right:0;top:0;bottom:0;width:760px;overflow:hidden;
+}
+#opt-card .cut img{
+  position:absolute;bottom:0;left:50%;
+  transform:translateX(-50%);
+  height:114%;width:auto;display:block;
+}
+</style>
+</head>
+<body>
+
+<section class="art" id="opt-a">
+  <img class="logo" src="file:///workspace/Magaya%20Advisory/2%20Website/Code/_build/static/assets/img/logo-no-tagline-mint.png" width="1084" height="348" alt="Magaya Advisory">
+  <p class="eyebrow">Speaking today</p>
+  <div class="ring"><img src="file:///workspace/Magaya%20Advisory/2%20Website/Code/_build/static/assets/img/kuda-magaya-portrait.jpg" width="600" height="600" alt="Kuda Magaya"></div>
+  <p class="name">Kuda Magaya</p>
+  <p class="firm">Magaya Advisory</p>
+  <div class="rule"></div>
+  <h1 class="title">AI Is Changing Work. Where Do You Fit In?</h1>
+  <p class="subtitle">Building a Powerful Personal Brand in the Age of Artificial Intelligence</p>
+  <div class="lower">
+    <p class="series">Conversations That Matter</p>
+    <p class="host">Hosted by Eclipse Connections</p>
+    <p class="meta">Wednesday 25 November 2026<br>10:00 to 11:30<br>Cool Beans Coffee Bar, Cresta Lodge, Harare</p>
+  </div>
+  <div class="goldbar"></div>
+</section>
+
+<section class="art" id="opt-b">
+  <div class="copy">
+    <div class="copy-top">
+      <img class="logo" src="file:///workspace/Magaya%20Advisory/2%20Website/Code/_build/static/assets/img/logo-no-tagline-mint.png" width="1084" height="348" alt="Magaya Advisory">
+      <p class="eyebrow">Speaking today</p>
+      <h1 class="title">AI Is Changing Work. Where Do You Fit In?</h1>
+      <p class="subtitle">Building a Powerful Personal Brand in the Age of Artificial Intelligence</p>
+      <div class="rule"></div>
+      <p class="name">Kuda Magaya</p>
+      <p class="firm">Magaya Advisory</p>
+    </div>
+    <div>
+      <p class="series">Conversations That Matter</p>
+      <p class="host">Hosted by Eclipse Connections</p>
+      <p class="meta">Wednesday 25 November 2026<br>10:00 to 11:30<br>Cool Beans Coffee Bar, Cresta Lodge, Harare</p>
+    </div>
+  </div>
+  <div class="cut">
+    <img src="file:///workspace/Magaya%20Advisory/1%20Brand/Photos/Magaya%20Advisory%20%7C%20Kuda%20Magaya%20Portrait%20Cutout%20%7C%20v1.png" alt="">
+  </div>
+  <div class="split" aria-hidden="true"></div>
+  <div class="goldbar"></div>
+</section>
+
+<section class="art" id="opt-c">
+  <div class="copy">
+    <div>
+      <img class="logo" src="file:///workspace/Magaya%20Advisory/2%20Website/Code/_build/static/assets/img/logo-no-tagline-mint.png" width="1084" height="348" alt="Magaya Advisory">
+      <p class="eyebrow">Speaking today</p>
+      <h1 class="title">AI Is Changing Work. Where Do You Fit In?</h1>
+      <p class="subtitle">Building a Powerful Personal Brand in the Age of Artificial Intelligence</p>
+      <div class="rule"></div>
+      <p class="name">Kuda Magaya</p>
+      <p class="firm">Magaya Advisory</p>
+    </div>
+    <div>
+      <p class="series">Conversations That Matter</p>
+      <p class="host">Hosted by Eclipse Connections</p>
+      <p class="meta">Wednesday 25 November 2026, 10:00 to 11:30<br>Cool Beans Coffee Bar, Cresta Lodge, Harare</p>
+    </div>
+  </div>
+  <div class="cut">
+    <img src="file:///workspace/Magaya%20Advisory/1%20Brand/Photos/Magaya%20Advisory%20%7C%20Kuda%20Magaya%20Portrait%20Cutout%20%7C%20v1.png" alt="">
+  </div>
+  <div class="goldbar"></div>
+</section>
+
+<section class="art" id="opt-card">
+  <div class="copy">
+    <div>
+      <img class="logo" src="file:///workspace/Magaya%20Advisory/2%20Website/Code/_build/static/assets/img/logo-no-tagline-mint.png" width="1084" height="348" alt="Magaya Advisory">
+      <p class="eyebrow">Speaking</p>
+      <h1 class="title">AI Is Changing Work. Where Do You Fit In?</h1>
+      <p class="subtitle">Building a Powerful Personal Brand in the Age of Artificial Intelligence</p>
+      <div class="rule"></div>
+      <p class="name">Kuda Magaya</p>
+      <p class="firm">Magaya Advisory</p>
+    </div>
+    <div>
+      <p class="series">Conversations That Matter</p>
+      <p class="host">Hosted by Eclipse Connections</p>
+      <p class="meta">Wednesday 25 November 2026, 10:00 to 11:30<br>Cool Beans Coffee Bar, Cresta Lodge, Harare</p>
+    </div>
+  </div>
+  <div class="cut">
+    <img src="file:///workspace/Magaya%20Advisory/1%20Brand/Photos/Magaya%20Advisory%20%7C%20Kuda%20Magaya%20Portrait%20Cutout%20%7C%20v1.png" alt="">
+  </div>
+  <div class="goldbar"></div>
+</section>
+
+</body>
+</html>

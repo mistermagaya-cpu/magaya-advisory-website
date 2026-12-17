@@ -1,0 +1,19 @@
+{
+  "events": [
+    {
+      "id": "eclipse-connections-2026-11-25",
+      "type": "Speaking",
+      "title": "AI Is Changing Work. Where Do You Fit In? Building a Powerful Personal Brand in the Age of Artificial Intelligence",
+      "host": "Eclipse Connections",
+      "series": "Conversations That Matter",
+      "start": "2026-11-25T10:00:00+02:00",
+      "end": "2026-11-25T11:30:00+02:00",
+      "venue": "Cool Beans Coffee Bar, Cresta Lodge, Harare",
+      "member": "Kuda Magaya",
+      "summary": "Kuda Magaya speaks at Conversations That Matter, hosted by Eclipse Connections at Cool Beans Coffee Bar, Cresta Lodge, Harare. The session looks at how artificial intelligence is changing work and how to build a personal brand in that setting.",
+      "image": "assets/img/events/kuda-eclipse-connections-2026-11-25-portrait.png",
+      "image_alt": "Kuda Magaya of Magaya Advisory, speaking at Conversations That Matter, hosted by Eclipse Connections in Harare.",
+      "link": ""
+    }
+  ]
+}
