@@ -109,3 +109,18 @@
 }
 .is-preview .site-header,
 .is-preview .lp-head{top:36px}
+
+/* Decision Clarity Library feature band (17 Dec 2026) */
+.dc-feature{padding-bottom:0}
+.dc-feature-card{display:grid;grid-template-columns:1.2fr 1fr;border:1px solid var(--gold-mid);border-top:4px solid var(--emerald);background:var(--white)}
+.dc-feature-copy{display:flex;flex-direction:column;gap:20px;padding:clamp(32px,4vw,56px)}
+.dc-feature-copy .h2{font-size:clamp(30px,2vw + 16px,46px)}
+.dc-feature-summary{font-size:17px;line-height:1.7;color:var(--emerald);max-width:34em;margin:0}
+.dc-feature-panel{display:flex;flex-direction:column;gap:18px;padding:clamp(32px,4vw,56px);border-bottom:4px solid var(--gold-mid)}
+.dc-feature-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--pattern-emerald)}
+.dc-feature-list li{display:flex;gap:20px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--pattern-emerald);color:var(--mint)}
+.dc-feature-list li:last-child{border-bottom-color:var(--gold-dark)}
+.dc-feature-list .num{width:24px;flex:none;font-weight:600;font-size:12px;letter-spacing:.1em;color:var(--mint)}
+.dc-feature-list .name{font-weight:600;font-size:17px;line-height:1.35;color:var(--mint)}
+@media (max-width:900px){.dc-feature-card{grid-template-columns:1fr}}
+@media (max-width:640px){.dc-feature-copy .btn-row .btn{width:100%}}

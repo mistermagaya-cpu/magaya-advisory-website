@@ -7,7 +7,8 @@ label, format and file. The file path is from the site root, for example
 assets/resources/name.pdf. File sizes are read from those files at build time.
 
 The page is written to resources/index.html so
-https://magayaadvisory.co.zw/resources/ works. It is not in the main menu or sitemap, and it is noindex while under review. Paths in the HTML use the ../ prefix because the page
+https://magayaadvisory.co.zw/resources/ works. In publish state B it is in the menu, footer and sitemap. The preview banner was removed
+on 17 December 2026; states other than B keep noindex only. Paths in the HTML use the ../ prefix because the page
 lives one folder below the site root.
 """
 from __future__ import annotations
@@ -131,7 +132,7 @@ def render_resource(item):
 
 
 def hero(b):
-    rows = [("01", "Presentations", None), ("02", "Offline and online copies", None)]
+    rows = [("01", "Presentations", None), ("02", "Offline and online copies", None), ("03", "Decision Clarity Library", None)]
     return f"""<section class="hero-split page" aria-labelledby="page-title">
   <div class="hero-copy">
     <p class="breadcrumb"><a href="{BASE}index.html">Home</a> &rsaquo; Resources</p>
@@ -189,21 +190,15 @@ def page_resources(theme):
     )
     import publish_state as ps
     if not ps.resources_public():
-        # State "review" and "A": Resources stays under review (preview banner, noindex).
+        # States "review" and "A": noindex only. The preview banner was removed (Bruce, 17 Dec 2026).
         head = head.replace(
             "<meta name=\"description\"",
             '<meta name="robots" content="noindex, nofollow">\n<meta name="description"',
             1,
         )
-        head = head.replace('<body class="', '<body class="is-preview ', 1)
-        head = head.replace(
-            '<a class="skip-link" href="#main">Skip to content</a>\n',
-            '<a class="skip-link" href="#main">Skip to content</a>\n'
-            '<p class="preview-banner" role="status">Preview. This page is under review.</p>\n',
-            1,
-        )
     nav = b.nav("resources/" if ps.resources_public() else "", base=BASE)
-    body = listing()
+    import decision_clarity as dc
+    body = dc.feature_card() + listing()
     cta = b.cta_band(
         "Looking for a speaker or want to discuss a matter? Speak to an adviser in confidence.",
         base=BASE,
