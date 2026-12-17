@@ -1,0 +1,23 @@
+# Magaya Advisory | Apache settings for cPanel
+ErrorDocument 404 /404.html
+DirectoryIndex index.html
+Options -Indexes
+
+AddType application/pdf .pdf
+AddType application/vnd.openxmlformats-officedocument.presentationml.presentation .pptx
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+  ExpiresByType image/png "access plus 6 months"
+  ExpiresByType image/svg+xml "access plus 6 months"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType application/pdf "access plus 1 month"
+  ExpiresByType application/vnd.openxmlformats-officedocument.presentationml.presentation "access plus 1 month"
+</IfModule>
+
+# After SSL is active, uncomment to force HTTPS
+# RewriteEngine On
+# RewriteCond %{HTTPS} off
+# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]

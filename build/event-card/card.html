@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Event card</title>
+<style>
+@font-face{
+  font-family:"Montserrat";
+  font-style:normal;
+  font-weight:400 700;
+  src:url("file:///workspace/Magaya%20Advisory/2%20Website/Code/_build/static/assets/fonts/montserrat-latin.woff2") format("woff2");
+}
+html,body{margin:0;padding:0;background:#062E27}
+.card{
+  width:1600px;height:900px;box-sizing:border-box;
+  background-color:#062E27;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'><g fill='none' stroke='%23D0EFEA' stroke-opacity='0.14' stroke-width='3'><path d='M48 2L94 48L48 94L2 48Z'/><path d='M48 16L80 48L48 80L16 48Z'/><path d='M48 30L66 48L48 66L30 48Z'/><path d='M48 41L55 48L48 55L41 48Z'/></g></svg>");
+  background-size:96px 96px;
+  color:#D0EFEA;
+  font-family:"Montserrat",Arial,sans-serif;
+  padding:72px 80px 64px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  border-bottom:8px solid #9F8A44;
+  position:relative;
+}
+.top{display:flex;flex-direction:column;gap:28px;max-width:1320px}
+.eyebrow{
+  font-weight:600;font-size:18px;line-height:1;letter-spacing:.28em;
+  text-transform:uppercase;color:#BCA757;margin:0;
+}
+h1{
+  margin:0;font-weight:700;color:#D0EFEA;letter-spacing:-.02em;
+  font-size:52px;line-height:1.14;max-width:1240px;
+}
+h1 .sub{display:block;margin-top:10px;font-size:36px;line-height:1.22;font-weight:700;color:#D0EFEA}
+.rule{width:120px;height:3px;background:#BCA757;border:0;margin:8px 0 0}
+.meta{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.meta .host{font-weight:700;font-size:22px;line-height:1.3;color:#D0EFEA}
+.meta .series{font-weight:600;font-size:16px;line-height:1.4;letter-spacing:.12em;text-transform:uppercase;color:#BCA757}
+.meta .detail{font-weight:400;font-size:18px;line-height:1.45;color:#D0EFEA}
+.meta .member{font-weight:600;font-size:20px;line-height:1.4;color:#D0EFEA}
+.bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:32px}
+.logo{width:280px;height:auto;display:block}
+.firm{font-weight:600;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#BCA757;margin:0 0 4px}
+</style>
+</head>
+<body>
+  <div class="card" id="card">
+    <div class="top">
+      <p class="eyebrow">Speaking</p>
+      <h1>AI Is Changing Work. Where Do You Fit In?<span class="sub">Building a Powerful Personal Brand in the Age of Artificial Intelligence</span></h1>
+      <div class="rule"></div>
+      <ul class="meta">
+        <li class="host">Eclipse Connections</li>
+        <li class="series">Conversations That Matter</li>
+        <li class="member">Kuda Magaya</li>
+        <li class="detail">Wednesday 25 November 2026, 10:00 to 11:30, Harare time</li>
+        <li class="detail">Cool Beans Coffee Bar, Cresta Lodge, Harare</li>
+      </ul>
+    </div>
+    <div class="bottom">
+      <img class="logo" src="file:///workspace/Magaya%20Advisory/2%20Website/Code/_build/static/assets/img/logo-no-tagline-mint.png" width="1084" height="348" alt="Magaya Advisory">
+    </div>
+  </div>
+</body>
+</html>

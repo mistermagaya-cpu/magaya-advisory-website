@@ -1,0 +1,4 @@
+# Magaya Advisory | Personal landing folder
+DirectoryIndex index.html
+AddType text/vcard .vcf
+AddType text/x-vcard .vcf

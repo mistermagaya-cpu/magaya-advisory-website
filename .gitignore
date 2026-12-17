@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.Python
+.DS_Store
+Thumbs.db
+desktop.ini
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+leads.csv
+pricing-assessments.csv
