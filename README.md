@@ -27,18 +27,18 @@ Rate card and assessment handler:
 - `assets/css/finance-rate-card.css`
 - `assets/js/finance-rate-card.js`
 - `pricing-assessment.php` emails `admin@magayaadvisory.co.zw` and appends a backup row to `private/pricing-assessments.csv`
-- `private/.htaccess` denies web access to that folder
+- `private/.htaccess` denies web access to that folder. If the file is missing when a submission is saved, the handler writes it before creating the CSV
 
-`bruce/lead.php` and `kuda/lead.php` email the same address and log to `bruce/private/leads.csv` and `kuda/private/leads.csv`. Each private folder has its own `.htaccess`. `404.html` stays `noindex`.
+`bruce/lead.php` and `kuda/lead.php` email the same address and log to `bruce/private/leads.csv` and `kuda/private/leads.csv`. Each private folder has its own `.htaccess`, and those handlers write it the same way if it is missing. The site root `.htaccess`, plus `bruce/.htaccess` and `kuda/.htaccess`, also forbid any `private/` URL. The form endpoints stay reachable. `404.html` stays `noindex`.
 
 ## Deploy to Unicorn cPanel
 
 1. Sign in to cPanel and open File Manager.
 2. Open the account `public_html` (the web root for magayaadvisory.co.zw). Back up anything you still need.
 3. Upload the contents of this repository's `public_html/` folder, not the folder itself, so `index.html` lands directly inside the account `public_html`.
-4. Enable Settings, Show Hidden Files, and confirm every `.htaccess` uploaded: the site root, `bruce/`, `kuda/`, `private/`, `bruce/private/` and `kuda/private/`. Dotfiles are easy to miss.
+4. Enable Settings, Show Hidden Files, and confirm every `.htaccess` uploaded: the site root, `bruce/`, `kuda/`, `private/`, `bruce/private/` and `kuda/private/`. Dotfiles are easy to miss. If a `private/` folder is still created without its `.htaccess`, the form handlers restore the deny file before they write a CSV, and the root, `bruce/` and `kuda/` rules forbid those URLs.
 5. Confirm PHP `mail()` is available and that the web user can write `private/`, `bruce/private/` and `kuda/private/`. The CSV logs are created on the first successful submission. Do not download those files into this repository.
-6. Visit https://magayaadvisory.co.zw. In cPanel, run SSL/TLS Status (AutoSSL) if HTTPS is not active, then uncomment the HTTPS lines in the root `.htaccess`.
+6. Visit https://magayaadvisory.co.zw. In cPanel, run SSL/TLS Status (AutoSSL) if HTTPS is not active, then uncomment the HTTPS lines in the root `.htaccess`. That redirect is `308`, so a form POST keeps its body. `bruce/.htaccess` and `kuda/.htaccess` inherit it, so those folders do not need a separate edit.
 7. Optional: submit https://magayaadvisory.co.zw/sitemap.xml in Google Search Console.
 
 ## Sitemap

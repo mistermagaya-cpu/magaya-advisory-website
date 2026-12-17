@@ -17,7 +17,20 @@ AddType application/vnd.openxmlformats-officedocument.presentationml.presentatio
   ExpiresByType application/vnd.openxmlformats-officedocument.presentationml.presentation "access plus 1 month"
 </IfModule>
 
-# After SSL is active, uncomment to force HTTPS
-# RewriteEngine On
+# Lead and assessment CSVs live under private/. Forbid those URLs even when
+# private/.htaccess was not uploaded. The form handlers also write that deny
+# file before creating a CSV. Form posts go to pricing-assessment.php,
+# bruce/lead.php and kuda/lead.php, which this rule does not match.
+# bruce/.htaccess and kuda/.htaccess repeat the forbid and inherit these
+# rules, so uncommenting the HTTPS redirect below also covers /bruce/ and /kuda/.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule (^|/)private(/|$) - [F,L,NC]
+</IfModule>
+
+# After SSL is active, uncomment to force HTTPS.
+# RewriteEngine is already on in the block above.
+# 308 preserves the request method, so a form POST is repeated on HTTPS
+# instead of being turned into a GET that drops the submission.
 # RewriteCond %{HTTPS} off
-# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=308]

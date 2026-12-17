@@ -2,3 +2,13 @@
 DirectoryIndex index.html
 AddType text/vcard .vcf
 AddType text/x-vcard .vcf
+
+# Forbid private/ in this folder, and inherit the site-root rewrite rules
+# before that forbid. Inheritance keeps the root HTTPS redirect in effect
+# here once it is uncommented. lead.php is not under private/, so the
+# follow-up form still posts.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteOptions InheritBefore
+  RewriteRule ^private(/|$) - [F,L,NC]
+</IfModule>

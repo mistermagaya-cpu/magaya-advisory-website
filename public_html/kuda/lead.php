@@ -3,9 +3,11 @@
  * Magaya Advisory | Personal landing follow up form | v1
  *
  * Receives POST from /kuda/ or /bruce/, emails admin@magayaadvisory.co.zw,
- * and appends a row to private/leads.csv in this folder. That folder is
- * blocked from web access by .htaccess. The pages are live as previews
- * pending a KEEP.
+ * and appends a row to private/leads.csv in this folder. This handler
+ * writes private/.htaccess when that deny file is missing, and does not
+ * store the row until the folder is denied. The site root .htaccess and
+ * this folder's .htaccess also forbid private/ URLs. The pages are live
+ * as previews pending a KEEP.
  *
  * One handler serves each personal page. A leftover kuda-v2 return value
  * is treated as kuda, the QR target.
@@ -66,6 +68,44 @@ function return_path(string $key): string
     return ALLOWED_RETURNS[$key];
 }
 
+function private_htaccess_rules(): string
+{
+    return <<<'HTACCESS'
+# Magaya Advisory | Deny web access to the lead CSV log
+<IfModule mod_authz_core.c>
+  Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+  Deny from all
+</IfModule>
+HTACCESS;
+}
+
+function private_htaccess_denies(string $rules): bool
+{
+    return strpos($rules, 'Require all denied') !== false
+        || preg_match('/Deny\s+from\s+all/i', $rules) === 1;
+}
+
+function ensure_private_dir(string $dir): bool
+{
+    if (!is_dir($dir) && !@mkdir($dir, 0750, true) && !is_dir($dir)) {
+        return false;
+    }
+
+    $htaccess = $dir . '/.htaccess';
+    $rules = private_htaccess_rules();
+    if (!is_file($htaccess) || !private_htaccess_denies((string) @file_get_contents($htaccess))) {
+        if (@file_put_contents($htaccess, $rules . "\n", LOCK_EX) === false) {
+            return false;
+        }
+        @chmod($htaccess, 0644);
+    }
+
+    $current = @file_get_contents($htaccess);
+    return is_string($current) && private_htaccess_denies($current);
+}
+
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     $folder = normalize_key(basename(__DIR__));
     redirect(ALLOWED_RETURNS[$folder] ?? '/kuda/');
@@ -107,7 +147,7 @@ $ip = clean_line((string) ($_SERVER['REMOTE_ADDR'] ?? ''));
 $ua = clean_line(substr((string) ($_SERVER['HTTP_USER_AGENT'] ?? ''), 0, 250));
 
 $dir = dirname(CSV_PATH);
-if (!is_dir($dir) && !mkdir($dir, 0750, true) && !is_dir($dir)) {
+if (!ensure_private_dir($dir)) {
     redirect($base . '?error=1');
 }
 
