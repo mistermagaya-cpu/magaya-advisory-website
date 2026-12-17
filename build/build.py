@@ -157,9 +157,17 @@ def nav(active, base=""):
 <main id="main">
 """
 
+def footer_resources_col(base=""):
+    """Sitewide footer column: Resources library and the Decision Clarity Library (Bruce, 17 Dec 2026)."""
+    return (f'<div class="footer-resources"><h2>Resources</h2><ul>'
+            f'<li><a href="{base}resources/">Resources</a></li>'
+            f'<li><a href="{base}resources/decision-clarity/">Decision Clarity</a></li></ul></div>')
+
+
 def footer(base=""):
     import publish_state as ps
-    firm_extra = "".join(f'<li><a href="{h}">{l}</a></li>' for h, l in ps.footer_firm_extra(base))
+    # Resources has its own footer column (17 Dec 2026), so it is not repeated in the Firm list.
+    firm_extra = "".join(f'<li><a href="{h}">{l}</a></li>' for h, l in ps.footer_firm_extra(base) if not h.endswith("resources/"))
     pr = "".join(f'<li><a href="{base}{p["file"]}">{p["name"]}</a></li>' for p in PRACTICES)
     return f"""</main>
 <footer class="site-footer">
@@ -172,6 +180,7 @@ def footer(base=""):
       <div class="footer-cols">
         <div><h2>Practices</h2><ul>{pr}</ul></div>
         <div><h2>Firm</h2><ul><li><a href="{base}about.html">About</a></li><li><a href="{base}services.html">Services</a></li><li><a href="{base}insights.html">Insights</a></li><li><a href="{base}events.html">Events</a></li>{firm_extra}<li><a href="{base}contact.html">Contact</a></li></ul></div>
+        {footer_resources_col(base)}
         <div><h2>Contact</h2><ul>
           <li>{ADDRESS}</li>{phone_items()}<li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="{LINKEDIN}" rel="noopener">LinkedIn</a></li></ul></div>
       </div>
@@ -503,6 +512,8 @@ def page_events(t):
 import personal as personal_mod
 # Resources library: data and page live in resources.py. Written to resources/index.html.
 import resources as resources_mod
+# Decision Clarity Library (Risk Reward Navigator resources). Written to resources/decision-clarity/index.html.
+import decision_clarity as decision_clarity_mod
 
 PAGES = {"index.html": page_index, "about.html": page_about, "services.html": page_services,
          "insights.html": page_insights, "events.html": page_events,
@@ -525,6 +536,7 @@ def build_one(d, theme):
         open(os.path.join(d, p["file"]), "w").write(page_practice(theme, p))
     personal_mod.write_pages(d, theme)
     resources_mod.write_pages(d, theme)
+    decision_clarity_mod.write_pages(d, theme)
     urls = ["", "about.html", "services.html"] + [p["file"] for p in PRACTICES] + ["insights.html", "events.html", "contact.html", "privacy.html"]
     sm_rows = "".join(
         f"  <url><loc>{SITE}{u}</loc><lastmod>2026-11-26</lastmod><priority>{'1.0' if u == '' else '0.8'}</priority></url>\n" for u in urls)
@@ -538,6 +550,8 @@ def build_one(d, theme):
     # Plan Finder preview (17 December 2026): combined Option C finance pages from v6 plus the Plan Finder.
     import plan_finder as plan_finder_mod
     plan_finder_mod.apply(d)
+    # Static finance pages copied from finance_v6 carry their own footer: add the Resources column there too.
+    decision_clarity_mod.apply_footer(d)
     print("built", d)
 
 

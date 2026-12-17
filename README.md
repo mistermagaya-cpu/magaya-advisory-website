@@ -1,13 +1,13 @@
 # Magaya Advisory
 
-Static site for [magayaadvisory.co.zw](https://magayaadvisory.co.zw). This repository holds the approved v7 deploy package. Pages are plain HTML with shared stylesheets. PHP is used only for the Finance & Accounting pricing assessment form and the personal-page follow-up forms. The deployed look is Option 2 (Bold): pages use `theme-2`.
+Static site for [magayaadvisory.co.zw](https://magayaadvisory.co.zw). This repository holds the approved v8 deploy package. Pages are plain HTML with shared stylesheets. PHP is used only for the Finance & Accounting pricing assessment form and the personal-page follow-up forms. The deployed look is Option 2 (Bold): pages use `theme-2`.
 
 This GitHub repository is public. Lead and assessment CSV logs are created on the server and are not stored here.
 
 ## Repository
 
 ```
-public_html/    approved v7 site, ready to upload
+public_html/    approved v8 site, ready to upload
 build/          site generator (the working _build/ folder) and its static assets
 README.md       this file
 ```
@@ -16,9 +16,13 @@ README.md       this file
 
 From the repository root, `python3 build/build.py` runs the generator with Python 3. Leave `public_html/` as the approved copy.
 
-## v7 contents
+## v8 contents
 
-Resources (`resources/`) is public. The preview banner and `noindex` are removed, and the page is in the main menu, the footer and `sitemap.xml`. It offers the Eclipse Connections presentation from 25 November 2026 as a PowerPoint download.
+The Decision Clarity Learning Centre is public at `resources/decision-clarity/`. It offers six branded A4 PDFs (the Playbook, Decision Brief, Opportunity Assessment, Risk and Reward Field Guide, Decision Journal, and Decision Review). Each PDF and the page link to `https://riskrewardnavigator.lovable.app/`. The files live in `assets/resources/decision-clarity/`.
+
+The sitewide footer has a Resources column linking to Resources and Decision Clarity. Bruce and Kuda use the personal-page footer, which includes the same two links. The "Preview. This page is under review." banner is not in this package.
+
+Resources (`resources/`) is public. It is in the main menu, the footer and `sitemap.xml`, and it offers the Eclipse Connections presentation from 25 November 2026 as a PowerPoint download.
 
 `finance.html` and `accounting.html` are the Finance & Accounting combination pages. Both are indexable, and both include the rate card and the Request a Pricing Assessment form. `finance-accounting.html` is not part of this package.
 
@@ -59,4 +63,5 @@ Rate card and assessment handler:
 - `bruce/` Bruce Nigel Magaya
 - `kuda/` Kuda Magaya
 - `resources/` Resources
+- `resources/decision-clarity/` Decision Clarity Learning Centre
 - `404.html` Page not found (not listed in `sitemap.xml`)

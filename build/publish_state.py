@@ -47,4 +47,6 @@ def sitemap_extra():
         urls += ["bruce/", "kuda/"]
     if resources_in_sitemap():
         urls += ["resources/"]
+    if resources_public():
+        urls += ["resources/decision-clarity/"]
     return urls

@@ -134,6 +134,7 @@ def main():
         ("privacy.html", "Privacy"),
         ("404.html", "404"),
         (os.path.join("resources", "index.html"), "Resources"),
+        (os.path.join("resources", "decision-clarity", "index.html"), "Decision Clarity"),
         (os.path.join("kuda", "index.html"), "Kuda"),
         (os.path.join("bruce", "index.html"), "Bruce"),
     ]

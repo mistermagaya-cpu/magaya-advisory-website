@@ -407,3 +407,8 @@ a.practice-row:hover .more{color:var(--emerald)}
   .rates-table.rt-5 td.rt-price{grid-column:auto;font-size:17px}
 }
 @media (prefers-reduced-motion:reduce){.rates-section *{transition:none!important}}
+
+/* ---------- Footer Resources column (17 Dec 2026): four columns on wide screens, two on tablets ---------- */
+.footer-cols{grid-template-columns:repeat(4,minmax(150px,210px));gap:40px 36px}
+@media (max-width:960px){.footer-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.footer-cols{grid-template-columns:1fr;gap:32px}}

@@ -369,7 +369,7 @@ def head(theme: str, person: Person) -> str:
     public = ps.personal_public()
     body_cls = theme_body_class(theme, "lp-page", f"lp-{person.slug}", *([] if public else ["is-preview"]))
     robots = "" if public else '<meta name="robots" content="noindex, nofollow">\n'
-    banner = "" if public else PREVIEW_BANNER + "\n"
+    banner = ""  # Preview banner removed sitewide (Bruce, 17 Dec 2026).
     return f"""<!DOCTYPE html>
 <html lang="en-ZW">
 <head>
@@ -761,6 +761,7 @@ def footer() -> str:
       <li><a href="../index.html">Home</a></li>
       <li><a href="../events.html">Events</a></li>
       <li><a href="../resources/">Resources</a></li>
+      <li><a href="../resources/decision-clarity/">Decision Clarity</a></li>
       <li><a href="../privacy.html">Privacy</a></li>
       <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
     </ul>
