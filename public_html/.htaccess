@@ -30,5 +30,7 @@ AddType application/vnd.openxmlformats-officedocument.presentationml.presentatio
 
 # After SSL is active, uncomment to force HTTPS.
 # RewriteEngine is already on in the block above.
+# 308 preserves the request method, so a form POST is repeated on HTTPS
+# instead of being turned into a GET that drops the submission.
 # RewriteCond %{HTTPS} off
-# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=308]

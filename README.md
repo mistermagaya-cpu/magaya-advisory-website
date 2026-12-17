@@ -38,7 +38,7 @@ Rate card and assessment handler:
 3. Upload the contents of this repository's `public_html/` folder, not the folder itself, so `index.html` lands directly inside the account `public_html`.
 4. Enable Settings, Show Hidden Files, and confirm every `.htaccess` uploaded: the site root, `bruce/`, `kuda/`, `private/`, `bruce/private/` and `kuda/private/`. Dotfiles are easy to miss. If a `private/` folder is still created without its `.htaccess`, the form handlers restore the deny file before they write a CSV, and the root, `bruce/` and `kuda/` rules forbid those URLs.
 5. Confirm PHP `mail()` is available and that the web user can write `private/`, `bruce/private/` and `kuda/private/`. The CSV logs are created on the first successful submission. Do not download those files into this repository.
-6. Visit https://magayaadvisory.co.zw. In cPanel, run SSL/TLS Status (AutoSSL) if HTTPS is not active, then uncomment the HTTPS lines in the root `.htaccess`. `bruce/.htaccess` and `kuda/.htaccess` inherit that redirect, so those folders do not need a separate edit.
+6. Visit https://magayaadvisory.co.zw. In cPanel, run SSL/TLS Status (AutoSSL) if HTTPS is not active, then uncomment the HTTPS lines in the root `.htaccess`. That redirect is `308`, so a form POST keeps its body. `bruce/.htaccess` and `kuda/.htaccess` inherit it, so those folders do not need a separate edit.
 7. Optional: submit https://magayaadvisory.co.zw/sitemap.xml in Google Search Console.
 
 ## Sitemap
